@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #DDDCD7;
+  --color-mist: #D1D0C9;
+  --color-forest: #2A3B19;
+  --color-brand: #2A3B19;
+  --color-bone: #DDDCD7;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #10150B;
+    --color-mist: #1A2212;
+    --color-forest: #DDDCD7;
+  }
+  html { scroll-behavior: smooth; background: var(--color-paper); }
+  body { background: var(--color-paper); color: var(--color-forest); font-family: var(--font-sans); font-weight: 400; line-height: 1.7; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.1; }
+  :focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .eyebrow { @apply text-xs uppercase tracking-[0.3em] text-forest; }
+  .btn { @apply inline-block border border-forest px-7 py-3 text-xs uppercase tracking-[0.2em] text-forest transition-colors hover:bg-forest hover:text-paper; }
+  .btn-solid { @apply bg-forest text-paper hover:bg-transparent hover:text-forest; }
+  .btn-light { @apply border-bone text-bone hover:bg-bone hover:text-brand; }
+  .btn-light-solid { @apply border-bone bg-bone text-brand hover:bg-transparent hover:text-bone; }
+  .logo-light, [data-theme="dark"] .logo-green { display: none; }
+  [data-theme="dark"] .logo-light { display: block; }
+  .on-dark { @apply text-bone; }
+  .on-dark :focus-visible { outline-color: var(--color-bone); }
+  .on-dark .eyebrow { @apply text-bone/80; }
+  .field { @apply w-full border-b border-forest/25 bg-transparent py-3 text-forest placeholder:text-forest/40 focus:border-forest focus:outline-none; }
+}
+
+@keyframes loader-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
