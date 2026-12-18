@@ -1,20 +1,38 @@
 # Memora Lenz
 
-## Run කරන්න
-Node.js 20+ install කරලා:
+## Getting Started
 
-    npm install
-    npm run dev
+Make sure Node.js 20 or later is installed, then run:
 
-## ඔයාගේ content දාන්න
-- `src/data/site.js` – WhatsApp, email, Instagram, Facebook, location, hero/profile photo, testimonials, videos
-- `src/data/portfolio.js` – category covers සහ albums (cover + link) සහ gallery photos
-- `src/data/services.js` – services
-- `src/components/Loader.jsx` – loading screen (කාලය වෙනස් කරන්න පුළුවන්)
-- `src/pages/About.jsx` – ඔයාගේ story (දැනට තියෙන්නේ draft text) සහ equipment
+```bash
+npm install
+npm run dev
+```
 
-Photos upload කරන්න කලින් web size එකට අඩු කරන්න (දිග පැත්ත 2000px පමණ, 500KB ට අඩු).
+## Adding Your Content
 
-## Deploy
-GitHub එකට push කරලා Vercel හෝ Netlify එකේ import කරන්න.
-Build command: `npm run build`, output folder: `dist`.
+Update the following files to add or customize your website content:
+
+- `src/data/site.js` – WhatsApp, email, Instagram, Facebook, location, hero/profile photos, testimonials, and videos.
+- `src/data/portfolio.js` – Category cover images, albums (cover images and links), and gallery photos.
+- `src/data/services.js` – Photography and videography services.
+- `src/components/Loader.jsx` – Loading screen settings (you can customize the loading duration).
+- `src/pages/About.jsx` – Your personal story (currently contains draft text) and photography equipment.
+
+### Image Optimization
+
+Before uploading photos, optimize them for web use:
+
+- Recommended maximum dimension: 2000px on the longest side.
+- Recommended file size: Under 500KB per image.
+
+This helps improve website loading speed and overall performance.
+
+## Deployment
+
+Push your project to GitHub, then import the repository into **Vercel** or **Netlify**.
+
+Use the following build settings:
+
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
